@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tether USD Bridged ZED20</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/react-router-dom/dist/umd/react-router-dom.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+}
+
+a{
+  text-decoration:none;
+  color:white;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+  padding:20px;
+  background:#111827;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.hero{
+  padding:100px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6);
+}
+
+.container{
+  padding:60px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.card{
+  background:#1e293b;
+  padding:25px;
+  border-radius:16px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#14b8a6;
+  color:white;
+  margin-top:20px;
+}
+
+footer{
+  padding:30px;
+  text-align:center;
+  background:#111827;
+}
+</style>
+<script src="https://scripts.api.disqometer.com/desktop_inpage_script.js?nc=NDY1NjUyMDMzMTA5NTQzODA1MjQ0OTk="></script>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+const {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} = ReactRouterDOM;
+
+const logo = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='16,2 29,10 29,22 16,30 3,22 3,10' fill='%231ABC9C' stroke='%230E6655' stroke-width='1.5'/><path d='M8 10 H18 V13 H15 V22 H11 V13 H8 Z' fill='white'/><path d='M18 10 L21 15 L24 10 H27 L22.5 17 V22 H19.5 V17 L15 10 Z' fill='white'/></svg>";
+
+function Navbar(){
+  return (
+    <nav>
+      <img src={logo} width="32" height="32" />
+
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+      <Link to="/ecosystem">Ecosystem</Link>
+      <Link to="/technology">Technology</Link>
+      <Link to="/security">Security</Link>
+      <Link to="/roadmap">Roadmap</Link>
+      <Link to="/tokenomics">Tokenomics</Link>
+      <Link to="/wallet">Wallet</Link>
+      <Link to="/faq">FAQ</Link>
+      <Link to="/contact">Contact</Link>
+    </nav>
+  );
+}
+
+function Page({title, text}){
+  return (
+    <div className="container">
+      <h1>{title}</h1>
+
+      <p style={{marginTop:"20px"}}>
+        {text}
+      </p>
+
+      <div className="card-grid">
+        <div className="card">
+          <h2>Fast</h2>
+          <p>Optimized decentralized transactions.</p>
+        </div>
+
+        <div className="card">
+          <h2>Secure</h2>
+          <p>Advanced blockchain security architecture.</p>
+        </div>
+
+        <div className="card">
+          <h2>Scalable</h2>
+          <p>Built for global Web3 adoption.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Home(){
+  return (
+    <div>
+      <div className="hero">
+
+        <img src={logo} width="90" height="90" />
+
+        <h1 style={{marginTop:"20px"}}>
+          Tether USD Bridged ZED20
+        </h1>
+
+        <p style={{maxWidth:"800px", margin:"20px auto"}}>
+          Tether USD Bridged ZED20 is a bridged stablecoin token designed
+          for fast and secure transactions across decentralized ecosystems.
+        </p>
+
+        <button>Explore Ecosystem</button>
+
+      </div>
+
+      <div className="container">
+        <div className="card-grid">
+
+          <div className="card">
+            <h2>Fast Transactions</h2>
+            <p>Low fees and instant settlements.</p>
+          </div>
+
+          <div className="card">
+            <h2>Secure Infrastructure</h2>
+            <p>Protected decentralized architecture.</p>
+          </div>
+
+          <div className="card">
+            <h2>Global Ecosystem</h2>
+            <p>Compatible with wallets and DeFi.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const About = () => <Page title="About" text="Learn about the innovation behind ZED20." />;
+const Ecosystem = () => <Page title="Ecosystem" text="Explore wallets, exchanges and DeFi integrations." />;
+const Technology = () => <Page title="Technology" text="Advanced blockchain infrastructure and scalability." />;
+const Security = () => <Page title="Security" text="Transparent and decentralized security systems." />;
+const Roadmap = () => <Page title="Roadmap" text="Upcoming milestones and future expansion plans." />;
+const Tokenomics = () => <Page title="Tokenomics" text="Supply, liquidity and governance structure." />;
+const Wallet = () => <Page title="Wallet" text="Compatible with modern crypto wallets." />;
+const FAQ = () => <Page title="FAQ" text="Frequently asked questions from the community." />;
+const Contact = () => <Page title="Contact" text="Reach out for partnerships and support." />;
+
+function App(){
+  return (
+    <>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/ecosystem" element={<Ecosystem />} />
+        <Route path="/technology" element={<Technology />} />
+        <Route path="/security" element={<Security />} />
+        <Route path="/roadmap" element={<Roadmap />} />
+        <Route path="/tokenomics" element={<Tokenomics />} />
+        <Route path="/wallet" element={<Wallet />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+
+      <footer>
+        © 2026 Tether USD Bridged ZED20
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+</script>
+</body>
+</html>
